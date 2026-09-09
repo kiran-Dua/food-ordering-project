@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #box{
+            height: 200px;
+            width: 20%;
+            border: 1px solid black;
+            margin: auto;
+            margin-top: 200px;
+            border-radius: 4px;
+            text-align: center;
+        }
+        input{
+            margin: 5px;
+            padding: 5px;
+
+            
+        }
+    </style>
+</head>
+<body>
+    <div id="box">
+        <h2>Admin Login Panel</h2>
+        <input type="text" placeholder="enter user id" id="txtId">
+        <br>
+        <input type="text" placeholder="enter password" id="txtPass"><br>
+        <button onclick="Save()" ><a href="login panel project 1.html">Create</a></button>
+        <button onclick="show()">Show</button>
+
+    </div>
+     <script> 
+        var arr=[]
+        function show(){
+        JSON.parse(localStorage.getItem("Admin"))
+        }
+
+       
+
+        function Save(){
+             var arr = JSON.parse(localStorage.getItem("Admin"))
+             var i=0
+        if(arr==null){
+          arr=[]
+        }
+
+           var Id=document.getElementById("txtId").value
+           var Pass=document.getElementById("txtPass").value
+
+           
+           var obj = {
+                Userid:Id,
+                Password:Pass,
+               
+
+            }
+            arr.push(obj)
+            localStorage.setItem("Admin" ,JSON.stringify(arr))
+        }
+
+     </script>
+
+</body>
+</html>

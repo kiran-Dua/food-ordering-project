@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="txtData" placeholder="enter name"><br>
+    <button onclick="save()">save</button> 
+    <button onclick="show()">show</button>
+
+    <table border="2">
+        <thead>
+            <th>name</th>
+        </thead>
+        <tbody id="bdy">
+
+        </tbody>
+    </table>
+
+<script>
+    show()
+    var arr=[]
+
+    function show(){
+        document.getElementById("bdy").innerHTML=""
+       var arr=JSON.parse(localStorage.getItem("first"))
+        console.log(arr)
+        i=0
+        while(i<=arr.length-1)
+           
+        {
+       var row=document.createElement("tr")
+      var cell=document.createElement("td")
+      cell.innerHTML=arr[i]
+      row.append(cell)
+      document.getElementById("bdy").append(row)
+      i=i+1
+        }
+
+
+    }
+
+    function save(){
+        arr=JSON.parse(localStorage.getItem("first"))
+        if (arr=null){
+            arr=[]
+        }
+        var data=document.getElementById("txtData").value
+        arr.push(data)
+        localStorage.setItem("first",JSON.stringify(arr))
+        show()
+    }
+</script>
+     
+
+
+</body>
+</html>

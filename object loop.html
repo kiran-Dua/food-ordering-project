@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body><script>
+    var arr=[{
+        Name:"Momos",
+        Price:"150",
+        Category:"Fast Food"
+        
+    },
+       {
+        Name:"Chowmin",
+        Price:"220",
+        Category:"Junk Food"
+        
+    },
+
+    {
+        Name:"Burger",
+        Price:"290",
+        Category:"Fast Food"
+        
+    },
+    {
+        Name:"Rice",
+        Price:"320",
+        Category:"Lunch"
+        
+    },
+    {
+        Name:"Roti",
+        Price:"10",
+        Category:"Dinner"
+        
+    },
+    {
+        Name:"Juice",
+        Price:"80",
+        Category:"Bevrages"
+        
+    },
+
+    {
+        Name:"Cold drink",
+        Price:"150",
+        Category:"Bevrages"
+        
+    }
+
+
+
+
+]
+//not return value
+// arr.forEach(function(obj){
+//    console.log(obj.Name,obj.Price)
+// })
+
+
+// //return value
+//  var newArr=arr.map(function(obj){
+//     return obj.Category
+
+// })
+// console.log(newArr)
+
+// //return value but according to condition
+//    var newArr1=arr.filter(function(obj){
+//      return obj.Category=="Fast Food"&obj.Price>250
+// }
+// )
+// console.log(newArr1)
+
+
+// var arr=[10,20,30,40,50]
+// //console.log(...arr)
+// console.log([...arr,60,70])
+
+
+ var allCat=arr.map(function(obj){
+    return obj.Category
+})
+console.log(allCat)
+
+var object=new Set(allCat)//class,object
+allCat=[...object]//object to array conversion
+console.log(allCat)
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+
+<body>
+
+
+    <input type="text" id="txtName" placeholder="enter name"><br>
+    <input type="text" id="txtPhone" placeholder="enter phone"><br>
+    <input type="text" id="txtAddress" placeholder="enter address"><br>
+
+    <button onclick="save()">save</button>
+    <button onclick="show()">show</button>
+    <br><br>
+
+    <table border="2">
+    <thead>
+    <th>name</th>
+    <th>phone</th>
+    <th>address</th>
+
+
+</thead>
+<tbody id="bdy"></tbody>
+</table>
+
+
+    <script>
+        show()
+        
+        var arrName = []
+        var arrPhone = []
+        var arrAddress = []
+
+        function show() {
+            document.getElementById("bdy").innerHTML=""
+            arrName = JSON.parse(localStorage.getItem("first"))||[]
+            arrPhone = JSON.parse(localStorage.getItem("second"))||[]
+            arrAddress = JSON.parse(localStorage.getItem("third"))||[]
+
+             i=0
+            while(i<=arrName.length-1){
+              var row=document.createElement("tr")
+          var cell1=document.createElement("td")
+          var cell2=document.createElement("td")
+          var cell3=document.createElement("td")
+          var cell4=document.createElement("td")
+
+          
+
+          cell1.innerHTML=arrName[i]
+          cell2.innerHTML=arrPhone[i]
+          cell3.innerHTML=arrAddress[i]
+
+         var btnDelete=document.createElement("button")
+         btnDelete.innerHTML="delete"
+         btnDelete.setAttribute("onclick",`del(${i})`)
+         cell4.append(btnDelete)
+
+          row.append(cell1,cell2,cell3,cell4)
+          document.getElementById("bdy").append(row)
+          i=i+1
+
+        }
+    }
+
+
+
+        function save(){
+
+            arrName = JSON.parse(localStorage.getItem("first"))||[]
+            arrPhone = JSON.parse(localStorage.getItem("second"))||[]
+            arrAddress = JSON.parse(localStorage.getItem("third"))||[]
+
+           
+
+            var name = document.getElementById("txtName").value
+            var phone = document.getElementById("txtPhone").value
+            var address = document.getElementById("txtAddress").value
+
+            arrName.push(name)
+            arrPhone.push(phone)
+            arrAddress.push(address)
+
+            localStorage.setItem("first", JSON.stringify(arrName))
+            localStorage.setItem("second", JSON.stringify(arrPhone))
+            localStorage.setItem("third", JSON.stringify(arrAddress))
+            show()
+           
+
+
+        }
+
+        function del(index){
+           
+             arrName = JSON.parse(localStorage.getItem("first"))
+            arrPhone = JSON.parse(localStorage.getItem("second"))
+            arrAddress = JSON.parse(localStorage.getItem("third"))
+
+            arrName.splice(index,1)
+            arrPhone.splice(index,1)
+            arrAddress.splice(index,1)
+             localStorage.setItem("first", JSON.stringify(arrName))
+            localStorage.setItem("second", JSON.stringify(arrPhone))
+            localStorage.setItem("third", JSON.stringify(arrAddress))
+            show()
+
+
+        }
+    </script>
+
+</body>
+
+</html>

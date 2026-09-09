@@ -1,0 +1,140 @@
+*{
+    padding: 0;
+    margin: 0;
+}
+.box{
+    height: 100vh;
+    width: 100%;
+    background: linear-gradient(rgba(0,0,0,0.8)),url(restoran\ bg.jpeg);
+    background-size: cover;
+    
+}
+.navbar{
+    height: 10vh;
+    width: 100%;
+    
+}
+.navbar .menu ul{
+    position: absolute;
+    display: flex;
+    margin-left: 800px;
+    margin-top: -45px;
+}
+.navbar .menu ul li{
+
+list-style: none;
+}
+.navbar .menu ul li a{
+    color: white;
+    font-size: 25px;
+    margin: 30px;
+   
+    text-decoration: none;
+    transition: 0.5s;
+   
+    
+
+}
+.navbar .menu ul li a:hover{
+    color: orangered;
+}
+.logo{
+    position: relative;
+    top: 30px;
+    left: 50px;
+}
+.logo .fa-solid{
+
+    font-size: 50px;
+    color:rgb(255, 69, 0);
+}
+h3{
+    margin-left: 110px;
+    font-size:55px;
+    margin-top: -30px;
+    color:rgb(255, 69, 0);
+}
+#btnn{
+    position: absolute;
+    bottom: 860px;
+    font-size: 25px;
+left: 1700px;
+background-color:orangered;
+color: white;
+padding: 10px 10px 10px 10px;
+border-radius: 5px;
+}
+.image{
+    height: 700px;
+    width: 700px;
+    background-image: url(hero.png);
+    background-size: cover;
+    position: relative;
+    left: 1150px;
+    top: 100px;
+    animation: anim 30s linear infinite;
+
+}
+@keyframes anim{
+    from{
+        transform: rotate(0deg);
+    }
+    to{
+        transform: rotate(360deg);
+    }
+}
+.content{
+    height: 500px;
+    width: 700px;
+  
+    position: relative;
+    bottom: 500px;
+    left: 100px;
+    color: white
+}
+ .content h1{
+    font-size: 80px;
+    font-family: sans-serif;
+    font-weight: 50px;
+    font-style: initial;
+    animation: anim1 3s infinite;
+    animation-delay: 1s;
+
+
+}
+@keyframes anim1{
+from{
+    transform: translateX(-700px);
+}
+to{
+    transform: translateX(7px);
+
+}
+}
+p{
+    font-size: 30px;
+    line-height: normal;
+    letter-spacing: 10;
+    margin-top: 30px;
+    color: white;
+    animation: anim2 3s infinite;
+    animation-delay: 4s;
+
+}
+@keyframes anim2{
+    from{
+    transform: translateX(-1000px);
+}
+to{
+    transform: translateX(7px);
+
+}
+}
+ .content #btn{
+    background-color: orangered;
+    text-decoration: none;
+    margin-top: 45px;
+    font-size: 30px;
+    color: white;
+    padding: 10px 10px 10px 10px;
+}

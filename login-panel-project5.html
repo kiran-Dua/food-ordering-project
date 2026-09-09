@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+       body{
+    margin:0;
+    padding:0;
+    font-family: Arial, Helvetica, sans-serif;
+
+    /* beautiful gradient background */
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4,#fad0c4);
+    min-height:100vh;
+}
+
+/* manager form box */
+#box{
+    height:330px;
+    width:40%;
+    margin:auto;
+    text-align:center;
+    border-radius:15px;
+    padding-top:10px;
+
+    /* glass effect */
+    background:rgba(255,255,255,0.25);
+    backdrop-filter:blur(8px);
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    position:relative;
+    top:50px;
+
+    /* animation */
+    animation:fadeDown 1s ease;
+}
+
+@keyframes fadeDown{
+    from{
+        opacity:0;
+        transform:translateY(-40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* heading */
+h2{
+    font-family:cursive;
+    color:#333;
+}
+
+/* inputs */
+input{
+    width:60%;
+    padding:10px;
+    font-size:16px;
+    border-radius:8px;
+    border:2px solid #ff7e5f;
+    outline:none;
+    transition:0.3s;
+}
+
+/* input focus effect */
+input:focus{
+    border-color:#ff3d68;
+    box-shadow:0 0 8px rgba(255,61,104,0.5);
+}
+
+::placeholder{
+    color:#555;
+}
+
+/* buttons */
+button{
+    padding:8px 22px;
+    margin:5px;
+    font-size:15px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+
+    background:linear-gradient(45deg,#ff7e5f,#feb47b);
+    color:white;
+    font-family:cursive;
+
+    transition:0.3s;
+}
+
+/* button hover */
+button:hover{
+    transform:scale(1.08);
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    background:linear-gradient(45deg,#ff512f,#dd2476);
+}
+
+/* table */
+#managerTable{
+    width:75%;
+    margin:80px auto;
+    border-collapse:collapse;
+    font-family: Arial, Helvetica, sans-serif;
+
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+
+    box-shadow:0 10px 20px rgba(0,0,0,0.2);
+
+    animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+#managerTable th{
+    background:linear-gradient(45deg,#43cea2,#185a9d);
+    color:white;
+    padding:12px;
+    font-size:15px;
+}
+
+#managerTable td{
+    padding:10px;
+    text-align:center;
+}
+
+/* zebra rows */
+#managerTable tr:nth-child(even){
+    background:#f9f9f9;
+}
+
+/* row hover */
+#managerTable tr:hover{
+    background:#ffe0e6;
+    transform:scale(1.01);
+    transition:0.2s;
+}
+      
+    </style>
+</head>
+<body id="body">
+    
+    <div id="box">
+        <h2>Create Manager</h2>
+        
+        <input type="text" placeholder=" Enter Name" id="txtName"><br><br>
+        <input type="text" placeholder="Enter Id" id="txtId"><br><br>
+        <input type="text" placeholder="Enter phone number" id="txtPhone"><br><br>
+         <input type="text" placeholder="Enter password" id="txtPass"><br><br>
+        <button onclick="save()">Save</button>
+        <button onclick="show()">Show</button>
+        
+    </div>
+    <table border="2" id="managerTable">
+        <thead><th>Name</th>
+
+            <th>Id</th>
+        <th>Phone</th>
+         <th>Password</th>
+    </thead>
+    <tbody id="bdy"></tbody>
+
+     </table>
+
+</body>
+    
+<script>
+    clean()
+    var arr=[];
+     function show(){
+         
+      var arr=JSON.parse(localStorage.getItem("first"));
+      
+       var i=0
+      while(i<=arr.length-1){
+
+      var row=document.createElement("tr")
+      var cell1=document.createElement("td")
+      var cell2=document.createElement("td")
+
+      var cell3=document.createElement("td")
+      var cell4=document.createElement("td")
+      var cell5=document.createElement("td")
+
+      cell1.innerHTML=arr[i].Name
+       cell2.innerHTML=arr[i].Id
+        cell3.innerHTML=arr[i].Phone
+        cell4.innerHTML=arr[i].Password
+        
+
+         var btnDelete=document.createElement("button")
+        btnDelete.innerHTML="delete"
+        btnDelete.setAttribute("onclick","del(this)")
+        
+
+        var btnEdit=document.createElement("button")
+        btnEdit.innerHTML="edit"
+        btnEdit.setAttribute("class","btn btn-primary")
+        btnEdit.setAttribute("onclick",`edit(${i},this)`)
+        cell5.append(btnDelete,btnEdit)
+
+
+         row.append(cell1,cell2,cell3,cell4,cell5)
+
+        document.getElementById("bdy").append(row)
+
+
+      i=i+1
+     }
+    }
+    function save(){
+         document.getElementById("bdy").innerHTML=""  
+         var arr=JSON.parse(localStorage.getItem("first"))
+         if (arr==null){
+            arr=[];
+        }
+      var name=document.getElementById("txtName").value
+       var id=document.getElementById("txtId").value
+       var  phone=document.getElementById("txtPhone").value
+         var password=document.getElementById("txtPass").value
+
+         var obj={
+            Name:name,
+            Id:id,
+            Phone:phone,
+            Password:password
+         }
+          arr.push(obj)
+       localStorage.setItem("first",JSON.stringify(arr))
+
+       show()
+       
+
+
+
+
+    }
+     function del(currentButton){
+        currentButton.parentNode.parentNode.remove()
+    }
+
+    function edit(i,currentButton){
+        var arr=JSON.parse(localStorage.getItem("first"))
+        if(currentButton.innerHTML=="edit")
+    {
+
+        document.getElementById("txtName").value=arr[i].Name
+        document.getElementById("txtId").value=arr[i].Id
+         document.getElementById("txtPhone").value=arr[i].Phone
+          document.getElementById("txtPass").value=arr[i].Password
+
+          currentButton.innerHTML="update"
+
+
+
+
+    }
+    else{
+         var name=document.getElementById("txtName").value
+          var id=document.getElementById("txtId").value
+
+       var phone=document.getElementById("txtPhone").value
+       var address=document.getElementById("txtPass").value
+
+    
+    var obj={
+        Name:name,
+        Id:id,
+        Phone:phone,
+        Password:password
+    }
+    arr.splice(index,1,obj)
+    localStorage.setItem( "first",JSON.stringify(arr))
+    currentButton.innerHTML="edit"
+    show()
+    clean()
+}
+
+
+    }
+      function clean(){
+        document.getElementById("txtName").value=""
+         document.getElementById("txtId").value=""
+        
+         document.getElementById("txtPhone").value=""
+          document.getElementById("txtPass").value=""
+    }
+   
+</script>
+</html>

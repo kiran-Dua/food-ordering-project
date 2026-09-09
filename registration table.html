@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .table1{
+            margin-left: 500px;
+        }
+        th,td{
+            border: 1px solid black;
+            border-collapse: collapse;
+            
+        }
+        th{
+            padding: 10px;
+            background-color: antiquewhite;
+            color: red;
+        }
+        td{
+         text-align: center;   
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Registration form</h1>
+        Enter name: <br>
+        <input  id="txtName"  type="text" placeholder="name"><br>
+        Enter phone no:  <br>
+         <input id="txtPhone"  type="text" placeholder="phone"><br>
+         Enter address <br>
+          <input id="txtAddress"  type="text" placeholder="address"><br><br>
+
+          <button onclick="save()">save</button>
+          <button onclick="reset()">reset</button>
+          <br><br><br>
+
+
+          <table  class="table1">
+            <thead>
+                <th>name</th>
+                <th>phone no</th>
+                <th>address</th>
+            </thead>
+            <tbody id="bdy"></tbody>
+          </table>
+
+
+    </div>
+
+
+    <script>
+     function save(){
+      var name= document.getElementById("txtName").value
+      var phone= document.getElementById("txtPhone").value
+      var address= document.getElementById("txtAddress").value
+
+
+
+     var row= document.createElement("tr")
+
+     var cell=document.createElement("td")
+     var inpcheck=document.createElement("input")
+     inpcheck.setAttribute("type","checkbox")
+     cell.append(inpcheck)
+
+
+
+
+     var cell1=document.createElement("td")
+      var cell2=document.createElement("td")
+       var cell3=document.createElement("td")
+       var cell4=document.createElement("td")
+
+     var btnDelete= document.createElement("button")
+     btnDelete.innerHTML="Delete"
+     btnDelete.setAttribute("onclick","del(this)")
+
+       cell1.innerHTML=name
+       cell2.innerHTML=phone
+        cell3.innerHTML=address
+        cell4.append(btnDelete)
+
+       row.append( cell,cell1,cell2,cell3,cell4)
+       document.getElementById("bdy").append(row)
+        reset()
+
+
+      
+     }
+      function del(currentbutton){
+        currentbutton.parentNode.parentNode.remove()
+       }
+      function reset(){
+        document.getElementById("txtName").value=""
+         document.getElementById("txtPhone").value=""
+          document.getElementById("txtAddress").value=""
+      }
+
+
+    </script>
+</body>
+</html>

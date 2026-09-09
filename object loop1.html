@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            
+            margin: 0;
+            padding: 20px;
+    animation:bgMove 10s ease infinite;
+    background: linear-gradient(270deg,#ff9a9e,#fad0c4,#fbc2eb,#a6c1ee,#84fab0,#8fd3f4);
+background-size:600% 600%;
+
+        
+            
+        }
+        @keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+       
+        .block{
+            height: 200px;
+            width: 25%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            float: left;
+            margin: 4%;
+            animation:cardShow 0.8s ease forwards;
+transition:0.4s;
+        
+        }
+        @keyframes cardShow{
+0%{
+opacity:0;
+transform:translateY(40px);
+}
+100%{
+opacity:1;
+transform:translateY(0);
+}
+}
+.block:hover img{
+transform:scale(1.1);
+}
+        
+        img{
+            height:60%;
+            width: 100%;
+        }
+        .spantitle{
+            color: #333;
+            font-size: 20px;
+            font-weight: 700;
+            margin: 4px;
+        }
+        #row{
+            height: 40px;
+            width: 100%;
+            text-align: center;
+        }
+        button{
+            margin: 5px;
+            font-size: 20px;
+            transition: al 0.25s ease;
+        }
+        .block img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        .block :hover{
+            transform: scale(1.05);
+        }
+       #row{
+        text-align: center;
+        margin: 30px 0;
+       }
+       #row button{
+        padding: 10px 22px;
+        margin: 8px;
+        font-size: 16px;
+        font-weight: 500;
+        border-radius: 25px;
+        border: none;
+        background: white;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background: linear-gradient(135deg,#ff7e5f,#feb47b);
+color:white;
+       }
+       #row button:hover{
+        box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        transform: scale(1.08);
+       }
+
+    </style>
+</head>
+<body>
+    <div id="row"></div>
+    <div id="bdy">
+       
+    </div>
+    <script>
+    
+
+    var arr=[{
+        Name:"Momos",
+        Price:"150",
+        Category:"Fast Food",
+        Path:"momo.jpg",
+        Title:"Momo"
+
+        
+    },
+       {
+        Name:"Chowmin",
+        Price:"220",
+        Category:"Junk Food",
+         Path:"chowmin.jpg",
+        Title:"Chowmin"
+        
+    },
+
+    {
+        Name:"Burger",
+        Price:"290",
+        Category:"Fast Food",
+         Path:"burger.jpg",
+        Title:"Burger"
+        
+    },
+    {
+        Name:"Rice",
+        Price:"320",
+        Category:"Lunch",
+         Path:"rice.jpg",
+        Title:"Rice"
+        
+    },
+    {
+        Name:"Roti",
+        Price:"100",
+        Category:"Dinner",
+         Path:"Roti img.jpg",
+        Title:"Roti"
+        
+    },
+    {
+        Name:"Juice",
+        Price:"80",
+        Category:"Bevrages",
+         Path:"juice.webp",
+        Title:"Juice"
+        
+        
+    },
+
+    {
+        Name:"Cold drink",
+        Price:"150",
+        Category:"Bevrages",
+         Path:"cold drink.jpg",
+        Title:"Cold drink"
+        
+    },
+     {
+        Name:"Dal Makhni",
+        Price:"350",
+        Category:"Lunch",
+         Path:"DalMakhani.webp",
+        Title:"Dal Makhni"
+        
+    },
+     {
+        Name:"Pizza",
+        Price:"400",
+        Category:"Junk Food",
+         Path:"Pizzaa.jpg",
+        Title:"Pizza"
+        
+    },
+     {
+        Name:"Thali",
+        Price:"400",
+        Category:"Dinner",
+         Path:"thali.png",
+        Title:"Thali"
+        
+    }
+
+
+]
+localStorage.setItem("foodItems", JSON.stringify(arr));
+
+
+
+
+
+
+
+    var allCat=arr.map(function(obj){
+        return obj.Category
+      })
+
+      var obj=new Set(allCat)
+      allCat=[...obj]
+      
+      allCat.forEach(function(menu){
+       var btn=document.createElement("button")
+       btn.innerHTML=menu
+       btn.setAttribute("onclick","setmenu(this)")
+       document.getElementById("row").append(btn)
+      })
+      function setmenu(currentmenu){
+       newArr=arr.filter(function(obj){
+            return obj.Category==currentmenu.innerHTML
+        })
+        document.getElementById("bdy").innerHTML=""
+        console.log(newArr)
+
+        newArr.forEach(function(obj){
+var box=document.createElement("div")
+     box.setAttribute("class","block")
+     var image=document.createElement("img")
+     image.setAttribute("src",obj.Path)
+     image.setAttribute("Title",obj.Title)
+
+      var spanName=document.createElement("span")
+      spanName.innerHTML=obj.Name
+      spanName.setAttribute("class","spantitle")
+
+      
+     var spanPrice=document.createElement("span")
+      spanPrice.innerHTML=obj.Price
+      spanPrice.setAttribute("class","spantitle")
+
+      var HCategory=document.createElement("h2")
+      HCategory.innerHTML=obj.Category
+      HCategory.setAttribute("class","spantitle")
+
+
+
+     box.append(image)
+     box.append(spanName,spanPrice,HCategory)
+     document.getElementById("bdy").append(box)
+        })
+    }
+
+
+      arr.forEach(function(obj){
+     var box=document.createElement("div")
+     box.setAttribute("class","block")
+     var image=document.createElement("img")
+     image.setAttribute("src",obj.Path)
+     image.setAttribute("Title",obj.Title)
+
+      var spanName=document.createElement("span")
+      spanName.innerHTML=obj.Name
+      spanName.setAttribute("class","spantitle")
+
+      
+     var spanPrice=document.createElement("span")
+      spanPrice.innerHTML=obj.Price
+      spanPrice.setAttribute("class","spantitle")
+
+      var HCategory=document.createElement("h2")
+      HCategory.innerHTML=obj.Category
+      HCategory.setAttribute("class","spantitle")
+
+
+
+     box.append(image)
+     box.append(spanName,spanPrice,HCategory)
+     document.getElementById("bdy").append(box)
+      })
+var arr = JSON.parse(localStorage.getItem("foodItems")) || [];
+    </script>
+    
+</body>
+</html>

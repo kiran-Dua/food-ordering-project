@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+    padding: 0;
+    margin: 0;
+}
+.box{
+    height: 100vh;
+    width: 100%;
+    background: linear-gradient(rgba(0,0,0,0.8)),url(restoran\ bg.jpeg);
+    background-size: cover;
+    
+}
+.navbar{
+    height: 10vh;
+    width: 100%;
+    
+}
+.navbar .menu ul{
+    position: absolute;
+    display: flex;
+    margin-left: 700px;
+    margin-top: -45px;
+}
+.navbar .menu ul li{
+
+list-style: none;
+}
+.navbar .menu ul li a{
+    color: white;
+    font-size: 25px;
+    margin: 20px;
+   
+    text-decoration: none;
+    transition: 0.5s;
+   
+    
+
+}
+.navbar .menu ul li a:hover{
+    color: orangered;
+}
+.logo{
+    position: relative;
+    top: 30px;
+    left: 50px;
+}
+.logo .fa-solid{
+
+    font-size: 50px;
+    color:rgb(255, 69, 0);
+}
+h3{
+    margin-left: 110px;
+    font-size:55px;
+    margin-top: -30px;
+    color:rgb(255, 69, 0);
+}
+
+.image{
+    height: 700px;
+    width: 700px;
+    
+    background-size: cover;
+    position: relative;
+    left: 1150px;
+    top: 100px;
+    animation: anim 30s linear infinite;
+
+}
+@keyframes anim{
+    from{
+        transform: rotate(0deg);
+    }
+    to{
+        transform: rotate(360deg);
+    }
+}
+.content{
+    height: 500px;
+    width: 700px;
+  
+    position: relative;
+    bottom: 500px;
+    left: 50px;
+    color: white
+}
+ .content h1{
+    font-size: 45px;
+    font-family: cursive;
+    font-weight: 50px;
+    font-style: initial;
+    animation: anim1 3s infinite;
+    animation-delay: 1s;
+
+
+}
+@keyframes anim1{
+0%{
+transform: translateY(0px);
+}
+50%{
+transform: translateY(-10px);
+}
+100%{
+transform: translateY(0px);
+}
+}
+.box{
+height:100vh;
+width:100%;
+background: linear-gradient(rgba(0,0,0,0.8),rgba(0,0,0,0.8)), url("restoran bg.jpeg");
+background-size: cover;
+ animation: zoomBg 10s infinite alternate;
+}
+@keyframes zoomBg{
+    from{
+        background-size:100%;
+    }
+    to{
+        background-size:110%;
+    }
+}
+.image{
+height:700px;
+width:700px;
+background-image: url("food.png");
+background-size: cover;
+position: relative;
+left:1150px;
+top:100px;
+animation: anim 30s linear infinite;
+}
+
+@keyframes anim{
+from{
+transform: rotate(0deg);
+}
+to{
+transform: rotate(360deg);
+}
+}
+
+@keyframes anim1{
+0%{transform: translateY(0px);}
+50%{transform: translateY(-10px);}
+100%{transform: translateY(0px);}
+}   
+
+ 
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="box">
+        <div class="navbar">
+            <div class="logo"><i class="fa-solid fa-utensils"></i>
+
+            </div>
+            <h3>Restoran</h3>
+            <div class="menu">
+                <ul>
+                    <li><a href="">HOME</a></li>
+                    <li><a href="object loop1.html">MENU</a></li>
+                    <li><a href="login panel project 1.html">LOGIN</a></li>
+                     <li><a href="contact_us.html">CONTACT</a></li>
+                    
+                </ul>
+            </div>
+            
+        </div>
+        <div class="image"></div>
+        <div class="content">
+            <h1>Enjoy Our Delicious Meal</h1>
+           
+    
+        </div>
+
+    </div>
+</body>
+
+</html>

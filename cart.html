@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cart</title>
+
+<style>
+
+body{
+font-family: Arial, Helvetica, sans-serif;
+margin:0;
+padding:40px;
+
+/* attractive gradient background */
+background: linear-gradient(135deg,#ff9a9e,#fad0c4,#fad0c4,#ffdde1);
+background-size:400% 400%;
+animation:bgMove 10s ease infinite;
+}
+
+/* background animation */
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+h1{
+text-align:center;
+color:#333;
+margin-bottom:30px;
+}
+
+/* table design */
+table{
+width:60%;
+margin:auto;
+border-collapse:collapse;
+background:rgba(255,255,255,0.85);
+backdrop-filter:blur(8px);
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* table header */
+th{
+background:linear-gradient(135deg,#ff512f,#dd2476);
+color:white;
+padding:15px;
+font-size:18px;
+letter-spacing:1px;
+}
+
+/* table data */
+td{
+padding:15px;
+text-align:center;
+border-bottom:1px solid #eee;
+font-size:16px;
+}
+
+/* row hover */
+tr:hover{
+background:#fff4f4;
+transform:scale(1.01);
+transition:0.3s;
+}
+
+/* image */
+img{
+width:70px;
+height:70px;
+object-fit:cover;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* buttons */
+button{
+padding:6px 12px;
+border:none;
+border-radius:5px;
+background:#ff4d4d;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#e60023;
+transform:scale(1.1);
+}
+
+/* quantity buttons */
+td button:first-child,
+td button:last-child{
+background:#ff7a18;
+}
+
+td button:first-child:hover,
+td button:last-child:hover{
+background:#ff3c00;
+}
+
+/* checkout button */
+#btn{
+display:block;
+margin:30px auto;
+height:45px;
+width:200px;
+font-size:20px;
+border-radius:30px;
+background:linear-gradient(135deg,#ff512f,#dd2476);
+color:white;
+border:none;
+cursor:pointer;
+transition:0.3s;
+}
+
+#btn:hover{
+transform:scale(1.1);
+box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+<h1 style="text-align:center">My Cart</h1>
+
+<table>
+<thead>
+<tr>
+<th>Image</th>
+<th>Name</th>
+<th>Price</th>
+<th>Category</th>
+<th>    Quantity</th>
+<th>Total</th>
+<th>Remove</th>
+</tr>
+</thead>
+
+<tbody id="cartdata"></tbody>
+<tfoot>
+<tr>
+<td colspan="4"><b>Grand Total</b></td>
+<td id="grandTotal"></td>
+<td></td>
+</tr>
+</tfoot>
+
+</table>
+
+<button onclick="checkout()" id="btn">Checkout</button>
+<script>
+    function checkout(){
+
+var cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+if(cart.length==0){
+alert("Your cart is empty");
+return;
+}
+
+var billWindow = window.open("", "", "width=600,height=600");
+
+var billHTML = `
+<h2 style="text-align:center">Shopping Bill</h2>
+<table border="1" style="width:100%; border-collapse:collapse; text-align:center;">
+<tr>
+<th>Name</th>
+<th>Price</th>
+<th>Quantity</th>
+<th>Total</th>
+</tr>
+`;
+
+var grandTotal = 0;
+
+cart.forEach(function(item){
+
+var price = Number(item.Price);
+var qty = 1;
+var total = price * qty;
+
+grandTotal += total;
+
+billHTML += `
+<tr>
+<td>${item.Name}</td>
+<td>${price}</td>
+<td>${qty}</td>
+<td>${total}</td>
+</tr>
+`;
+
+});
+
+billHTML += `
+<tr>
+<td colspan="3"><b>Grand Total</b></td>
+<td><b>${grandTotal}</b></td>
+</tr>
+</table>
+<br><br>
+<p style="text-align:center">Thank You For Shopping!</p>
+`;
+
+billWindow.document.write(billHTML);
+billWindow.document.close();
+
+billWindow.print();
+
+}
+
+var cart=JSON.parse(localStorage.getItem("cart")) || [];
+var totalPrice=0
+
+cart.forEach(function(item,index){
+
+var tr=document.createElement("tr")
+
+var td1=document.createElement("td")
+var img=document.createElement("img")
+img.src=item.Path
+td1.append(img)
+
+var td2=document.createElement("td")
+td2.innerHTML=item.Name
+
+var td3=document.createElement("td")
+td3.innerHTML=item.Price
+
+var td4=document.createElement("td")
+td4.innerHTML=item.Category
+// quantity
+var td5 = document.createElement("td")
+
+var minus = document.createElement("button")
+minus.innerHTML = "-"
+
+var qty = document.createElement("span")
+qty.innerHTML = item.quantity || 1
+qty.style.margin = "0 10px"
+
+var plus = document.createElement("button")
+plus.innerHTML = "+"
+
+plus.onclick = function(){
+item.quantity++
+localStorage.setItem("cart",JSON.stringify(cart))
+location.reload()
+}
+
+minus.onclick = function(){
+if(item.quantity > 1){
+item.quantity--
+localStorage.setItem("cart",JSON.stringify(cart))
+location.reload()
+}
+}
+
+td5.append(minus, qty, plus)
+
+// total
+var td6 = document.createElement("td")
+var total = item.Price * (item.quantity || 1)
+td6.innerHTML = total
+
+// remove button
+var td7 = document.createElement("td")
+var btn = document.createElement("button")
+btn.innerHTML = "Remove"
+
+btn.onclick=function(){
+removeItem(index)
+}
+td7.append(btn)
+
+
+
+tr.append(td1,td2,td3,td4,td5,td6,td7)
+
+document.getElementById("cartdata").append(tr)
+totalPrice += Number(item.Price) * (item.quantity || 1)
+
+})
+document.getElementById("grandTotal").innerHTML = totalPrice
+
+function removeItem(index){
+
+cart.splice(index,1)
+
+localStorage.setItem("cart",JSON.stringify(cart))
+
+location.reload()
+
+}
+
+</script>
+
+</body>
+</html>

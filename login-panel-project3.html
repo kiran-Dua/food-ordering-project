@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+       
+       body{
+margin:0;
+padding:0;
+font-family: Arial, Helvetica, sans-serif;
+
+/* background image with overlay */
+background: linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+url("pexels-fwstudio-33348-129731.jpg");
+
+background-size:cover;
+background-position:center;
+height:100vh;
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+animation: bgZoom 10s infinite alternate;
+}
+@keyframes bgZoom{
+0%{
+background-size:100%;
+}
+100%{
+background-size:110%;
+}
+}
+
+
+/* heading */
+h1{
+color:white;
+font-size:55px;
+font-family:cursive;
+margin-bottom:40px;
+text-shadow:2px 2px 10px black;
+animation: fadeDown 1.5s ease;
+}
+@keyframes fadeDown{
+0%{
+opacity:0;
+transform:translateY(-40px);
+}
+100%{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* navbar container */
+#navbar{
+background:rgba(255,255,255,0.2);
+backdrop-filter:blur(8px);
+padding:30px 50px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.4);
+animation: fadeUp 1.5s ease;
+
+
+}
+@keyframes fadeUp{
+0%{
+opacity:0;
+transform:translateY(40px);
+}
+100%{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* buttons */
+button{
+margin:15px;
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+
+/* gradient button */
+background:linear-gradient(45deg,#ff7e5f,#feb47b);
+transition:0.3s;
+}
+
+/* button text */
+button a{
+text-decoration:none;
+color:white;
+font-weight:bold;
+}
+
+/* hover effect */
+button:hover{
+transform:scale(1.1);
+box-shadow:0 8px 20px rgba(0,0,0,0.4);
+background:linear-gradient(45deg,#ff512f,#dd2476);
+}
+      
+    </style>
+</head>
+<body>
+    <h1>Welcome admin</h1>
+    <div id="navbar">
+    
+            <button><a href="login-panel-project5.html">Create Manager</a></button>
+          <button><a href="object loop 2.html">Upload Product</a></button>
+           <button><a href="login panel project 2.html">Logout</a></button>
+    
+
+    </div>
+</body>
+</html>

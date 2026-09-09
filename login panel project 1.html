@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title><style>
+       
+         #box{
+            height: 250px;
+            width: 35%;
+            border: 1px solid black;
+            margin: auto;
+            margin-top: 200px;
+            border-radius: 4px;
+            text-align: center;
+            background-image: url(pexels-fwstudio-33348-129731.jpg);
+            animation: floatBox 3s ease-in-out infinite;
+        }
+        @keyframes floatBox{
+0%{
+transform: translateY(0);
+}
+50%{
+transform: translateY(-15px);
+}
+100%{
+transform: translateY(0);
+}
+}
+        button{
+         position: relative;
+         top: 20px;
+         margin: 5px;
+         font-size: 20px;
+         margin: 30px;
+         padding: 10px  15px  10px 15px;
+         border-radius: 4px;
+         background-color: bisque;
+         transition:0.4s;
+        }
+        button:hover{
+background-color:orange;
+transform: scale(1.1);
+box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+        button a{
+            text-decoration: none;
+            color: black;
+        }
+        #container{
+height:100vh;
+background: linear-gradient(#b87f2acc), url("d img 3.jpg");
+background-size:cover;
+background-position:center;
+animation: fadePage 2s ease-in-out;
+animation: bgMove 8s ease infinite;
+animation: zoomBg 8s infinite alternate;
+}
+@keyframes zoomBg{
+0%{
+background-size:100%;
+}
+100%{
+background-size:120%;
+}
+}
+@keyframes fadePage{
+from{
+opacity:0;
+}
+to{
+opacity:1;
+}
+}
+@keyframes bgMove{
+0%{
+background-position:0% 50%;
+}
+50%{
+background-position:100% 50%;
+}
+100%{
+background-position:0% 50%;
+}
+}
+
+
+    </style>
+</head>
+<body id="container">
+    <div id="box">
+
+        <button><a href="login panel project 2.html">Admin Login</a></button><br>
+        <button><a href="login-panel-project4.html">Manager Login</a></button>
+        
+    </div>
+    
+
+    <script>
+
+    </script>
+</body>
+</html>
